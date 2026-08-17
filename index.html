@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bright Bake</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Bright Bake</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="d-flex align-items-center text-center text-white" 
+             style="height: 100vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                    url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200') center/cover;">
+        <div class="container">
+            <h1 class="display-3 fw-bold">Bright Bake</h1>
+            <p class="lead">Freshly baked happiness, every single day.</p>
+            <a href="#contact" class="btn btn-warning btn-lg mt-3">Order Now</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-5" id="about">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-3">About Us</h2>
+            <p class="lead mx-auto" style="max-width: 700px;">
+                At Bright Bake, we craft artisan bread and pastries using traditional 
+                techniques and the finest natural ingredients. Every loaf is baked fresh 
+                daily, bringing warmth and flavor to your table.
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-5 bg-light" id="services">
+        <div class="container">
+            <h2 class="fw-bold text-center mb-5">Our Specialties</h2>
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center p-3">
+                        <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=400" 
+                             class="card-img-top rounded" alt="Bread">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Artisan Bread</h5>
+                            <p class="card-text">Hand-crafted daily using traditional baking methods.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center p-3">
+                        <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=400" 
+                             class="card-img-top rounded" alt="Pastries">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Fresh Pastries</h5>
+                            <p class="card-text">Buttery, flaky, and baked fresh every morning.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center p-3">
+                        <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=400" 
+                             class="card-img-top rounded" alt="Custom Cakes">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Custom Cakes</h5>
+                            <p class="card-text">Made to order for birthdays, weddings, and events.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-5" id="contact">
+        <div class="container">
+            <h2 class="fw-bold text-center mb-5">Get In Touch</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <form id="contactForm" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" required>
+                            <div class="invalid-feedback">Please enter your name.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                            <div class="invalid-feedback">Please enter a valid email.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" id="message" rows="4" required></textarea>
+                            <div class="invalid-feedback">Please enter a message.</div>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">Send Message</button>
+                        <p id="successMsg" class="text-success mt-3 text-center d-none">
+                            Thank you! Your message has been sent.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4">
+        <p class="mb-0">&copy; 2026 Bright Bake. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Contact form validation
+        const form = document.getElementById('contactForm');
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            if (!form.checkValidity()) {
+                form.classList.add('was-validated');
+            } else {
+                document.getElementById('successMsg').classList.remove('d-none');
+                form.reset();
+                form.classList.remove('was-validated');
+            }
+        });
+    </script>
+
+</body>
+</html>
